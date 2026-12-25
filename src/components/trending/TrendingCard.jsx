@@ -3,7 +3,7 @@ export const TrendingCard = ({ imgUrl, badge, title }) => {
     <div className="">
       <div
         style={{
-          backgroundImage: `url(${imgUrl})`,
+          backgroundImage: `url(${imgUrl || "/noImage.jpg"}), url("/noImage.jpg")`,
           width: "100%",
           height: "320px",
           width: "289px",

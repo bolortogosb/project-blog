@@ -54,7 +54,7 @@ export const BlogPost = ({ articles = [], filterTag }) => {
           <Link href={`/blog-list/${article?.id}`} key={article?.id}>
             <BlogPostCard
               key={index}
-              imgUrl={article?.cover_image}
+              imgUrl={article?.cover_image || article?.social_image}
               tags={article?.tag_list}
               paragraph={article?.title}
               dates={article?.published_at}

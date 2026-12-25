@@ -3,7 +3,7 @@ import { LeftIcon } from "../svg/LeftIcon";
 import { RightIcon } from "../svg/RightIcon";
 import { useEffect, useState } from "react";
 
-export const Carousel = ({ slides = [] }) => {
+export const Carousel = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [carouselData, setCarouselData] = useState([]);
 
@@ -20,15 +20,13 @@ export const Carousel = ({ slides = [] }) => {
   }, []);
 
   const prevSlide = () => {
-    const isFirstSlide = currentIndex === 0;
-    const newIndex = isFirstSlide ? slides.length - 1 : currentIndex - 1;
-    setCurrentIndex(newIndex);
+    if (carouselData.length === 0) return;
+    setCurrentIndex((currentIndex - 1 + carouselData.length) % carouselData.length);
   };
 
   const nextSlide = () => {
-    const isLastSlide = currentIndex === slides.length - 1;
-    const newIndex = isLastSlide ? 0 : currentIndex + 1;
-    setCurrentIndex(newIndex);
+    if (carouselData.length === 0) return;
+    setCurrentIndex((currentIndex + 1) % carouselData.length);
   };
 
   return (
@@ -36,7 +34,7 @@ export const Carousel = ({ slides = [] }) => {
       <Link href={`/blog-list/${carouselData[currentIndex]?.id}`}>
         <div
           style={{
-            backgroundImage: `url(${carouselData[currentIndex]?.cover_image})`,
+            backgroundImage: `url(${carouselData[currentIndex]?.cover_image || carouselData[currentIndex]?.social_image || "/noImage.jpg"}), url("/noImage.jpg")`,
           }}
           className=" p-3 w-full h-full rounded-2xl bg-center bg-cover duration-500 "
         >

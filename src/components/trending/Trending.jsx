@@ -12,7 +12,7 @@ export const Trending = ({ trendingData = [] }) => {
           <Link href={`/blog-list/${article?.id}`} key={article?.id}>
             <TrendingCard
               key={index}
-              imgUrl={article?.cover_image}
+              imgUrl={article?.cover_image || article?.social_image}
               badge={article?.tag_list[0]}
               title={article?.title}
             />
